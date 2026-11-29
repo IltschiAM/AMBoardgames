@@ -1,0 +1,15 @@
+{
+  "name": "Athletic Maniacs’ Board Games",
+  "short_name": "AM Games",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070b12",
+  "theme_color": "#070b12",
+  "icons": [
+    {"src": "favicon/favicon.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "favicon/apple-touch-icon-180x180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "favicon/icon-512x512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

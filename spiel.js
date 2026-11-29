@@ -1725,10 +1725,16 @@ document.addEventListener('focusout', () => setTimeout(() => window.scrollTo(0, 
 }
 
 // ---- Seite exakt an den sichtbaren Bereich binden (iOS verschiebt bei Tastatur, Zoom und Safari-Leisten den sichtbaren Ausschnitt, dann rutschte die Seite unter die Leisten) ----
+function layoutKlassen(W, H) {   // Layout-Klassen aus der tatsächlich sichtbaren Fläche statt aus dem Layout-Viewport: quer = Tablet-Querformat mit Würfel-Seitenstreifen, schmal und sehrschmal = enge Kopfzeile
+  const c = document.documentElement.classList;
+  c.toggle('quer', W >= 760 && W > H && H >= 480); c.toggle('schmal', W < 900); c.toggle('sehrschmal', W < 640);
+}
+layoutKlassen(window.innerWidth, window.innerHeight);
+window.addEventListener('resize', () => { if (!window.visualViewport) layoutKlassen(window.innerWidth, window.innerHeight); });
 if (window.visualViewport) {
   const vv = window.visualViewport, st = document.body.style; let raf = 0;
   const pass = () => { raf = 0; st.top = vv.offsetTop + 'px'; st.left = vv.offsetLeft + 'px'; st.right = 'auto'; st.bottom = 'auto'; st.width = vv.width + 'px'; st.height = vv.height + 'px';
-    const rs = document.documentElement.style; rs.setProperty('--vvt', vv.offsetTop + 'px'); rs.setProperty('--vvl', vv.offsetLeft + 'px'); rs.setProperty('--vvw', vv.width + 'px'); rs.setProperty('--vvh', vv.height + 'px'); };   // die Overlays (Quiz, Dialoge) folgen dem sichtbaren Bereich: bei geöffneter Tastatur werden sie darüber zentriert
+    const rs = document.documentElement.style; rs.setProperty('--vvt', vv.offsetTop + 'px'); rs.setProperty('--vvl', vv.offsetLeft + 'px'); rs.setProperty('--vvw', vv.width + 'px'); rs.setProperty('--vvh', vv.height + 'px'); rs.setProperty('--vvr', Math.max(0, window.innerWidth - vv.offsetLeft - vv.width) + 'px'); rs.setProperty('--vvb', Math.max(0, window.innerHeight - vv.offsetTop - vv.height) + 'px'); layoutKlassen(vv.width, vv.height); };   // die Overlays (Quiz, Dialoge) folgen dem sichtbaren Bereich: bei geöffneter Tastatur werden sie darüber zentriert
   const plan = () => { if (!raf) raf = requestAnimationFrame(pass); };
   vv.addEventListener('resize', plan); vv.addEventListener('scroll', plan); window.addEventListener('orientationchange', () => setTimeout(plan, 300)); plan();
 }

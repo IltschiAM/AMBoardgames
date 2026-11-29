@@ -280,20 +280,19 @@ button.link{display:block;width:auto;background:none;color:var(--neon);border:0;
 @keyframes gpop{0%{transform:scale(.3) rotate(-30deg);opacity:0}60%{transform:scale(1.2) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 
 /* Tablet im Querformat: Würfel in einem Seitenstreifen, etwa auf Höhe der Brettmitte (etwas tiefer) */
-@media (orientation:landscape) and (min-width:760px) and (min-height:480px){
-  main{max-width:min(100%,1040px)}
-  #login,#einst,#admin{max-width:640px;margin-left:auto;margin-right:auto}
-  #rangseite,#hilfe,#chat{max-width:920px;margin-left:auto;margin-right:auto}   /* Querformat: Chat, Hilfe und Rangliste breiter */
-  #stat{font-size:1rem;gap:0 20px;padding:4px 20px}
-  #spiel{padding:0 calc(46px + 142px * var(--wgr,1)) 24px}
-  #kamera{flex:1 1 0}
-  #leiste{left:auto;right:22px;bottom:28vh;width:calc(152px * var(--wgr,1));flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding:0;background:none}
-  #leiste.li{left:22px;right:auto;flex-direction:column-reverse}   /* sonst gewinnt #leiste.li (row-reverse) gegen #leiste und der Text stünde links neben dem Würfel */
-  #bw{width:calc(142px * var(--wgr,1));height:calc(142px * var(--wgr,1))}
-  #cwrap{--cs:calc(58px * var(--wgr,1))}
-  #blabel{text-align:center}
-  #log{top:11%}
-}
+/* Tablet im Querformat: die Klasse quer setzt spiel.js (layoutKlassen) aus der sichtbaren Fläche, nicht aus dem Layout-Viewport */
+  .quer main{max-width:min(100%,1040px)}
+  .quer #login,.quer #einst,.quer #admin{max-width:640px;margin-left:auto;margin-right:auto}
+  .quer #rangseite,.quer #hilfe,.quer #chat{max-width:920px;margin-left:auto;margin-right:auto}   /* Querformat: Chat, Hilfe und Rangliste breiter */
+  .quer #stat{font-size:1rem;gap:0 20px;padding:4px 20px}
+  .quer #spiel{padding:0 calc(46px + 142px * var(--wgr,1)) 24px}
+  .quer #kamera{flex:1 1 0}
+  .quer #leiste{left:auto;right:calc(22px + var(--vvr,0px));bottom:calc(var(--vvb,0px) + var(--vvh,100vh) * .28);width:calc(152px * var(--wgr,1));flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding:0;background:none}
+  .quer #leiste.li{left:calc(22px + var(--vvl,0px));right:auto;flex-direction:column-reverse}   /* sonst gewinnt #leiste.li (row-reverse) gegen #leiste und der Text stünde links neben dem Würfel */
+  .quer #bw{width:calc(142px * var(--wgr,1));height:calc(142px * var(--wgr,1))}
+  .quer #cwrap{--cs:calc(58px * var(--wgr,1))}
+  .quer #blabel{text-align:center}
+  .quer #log{top:11%}
 
 /* Tageswertung unter der Rangliste */
 #twinfo h3{font:italic 800 1.25rem 'Barlow Condensed',Impact,sans-serif;margin:16px 0 2px;color:var(--neon)}
@@ -822,3 +821,20 @@ body[data-tab="twseite"] #fehler:empty{display:none}
 
 /* Overlays folgen dem sichtbaren Bereich (Variablen setzt spiel.js aus visualViewport): bei geöffneter Bildschirmtastatur bleibt der Dialog darüber sichtbar */
 .overlay{inset:auto;top:var(--vvt,0px);left:var(--vvl,0px);width:var(--vvw,100%);height:var(--vvh,100%)}
+
+/* Layout an der sichtbaren Fläche ausrichten (visualViewport): fest positionierte Elemente hängen an der sichtbaren Fläche, nicht am Layout-Viewport. Der ist z. B. in Chrome auf dem iPad im Hochformat breiter als der Bildschirm, dann lag der Würfel außerhalb */
+body::before{position:absolute}
+#leiste{left:var(--vvl,0px);right:var(--vvr,0px);bottom:var(--vvb,0px)}
+#log{left:calc(var(--vvl,0px) + var(--vvw,100vw) / 2);max-width:min(calc(var(--vvw,100vw) * .92),640px)}
+.bel{left:var(--vvl,0px);right:var(--vvr,0px);top:calc(var(--vvt,0px) + var(--vvh,100vh) * .4)}
+.auswert{inset:auto;top:var(--vvt,0px);left:var(--vvl,0px);width:var(--vvw,100%);height:var(--vvh,100%)}
+
+/* Kopfzeile: das Menü schrumpft und scrollt bei Platzmangel waagerecht, statt in eine zweite Zeile umzubrechen; auf sehr schmalen Geräten steht es in einer eigenen Zeile unter dem Titel (Klassen schmal und sehrschmal setzt spiel.js) */
+#nav{flex:1 1 0;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#nav::-webkit-scrollbar{display:none}
+#nav button{flex:none;white-space:nowrap}
+.schmal h1{font-size:1.3rem}
+.schmal header{gap:0 8px}
+.schmal #nav button{padding:8px 7px;font-size:.95rem}
+.sehrschmal #nav{order:3;flex:1 0 100%}
+.sehrschmal h1{flex:1 1 auto}
