@@ -88,7 +88,7 @@ const SPRACHEN = ['de', 'en', 'fr'];   // verfügbare Sprachen (Sprachdateien in
 try { const gesp = localStorage.getItem('sl'), nl = String(navigator.language || '').slice(0, 2).toLowerCase(); L = SPRACHEN.includes(gesp) ? gesp : SPRACHEN.includes(nl) ? nl : 'en'; } catch (e) {}
 const tx = k => (TX[L] && TX[L][k]) || TX.en[k] || TX.de[k] || k;   // Text in der gewählten Sprache; fehlt er, gilt Englisch, danach Deutsch
 const t = (k, ...a) => tx(k).replace(/\{(\d)\}/g, (m, i) => a[i]);
-const hilfeL = () => HILFE[L] || HILFE.en, introL = () => INTRO[L] || INTRO.en;   // Hilfe und Einleitung der Sprache, sonst Englisch
+const hilfeL = () => HILFE[L] || HILFE.en, introL = () => INTRO[L] || INTRO.en, instL = () => INST[L] || INST.en;   // Hilfe und Einleitung der Sprache, sonst Englisch
 const lv = x => x && typeof x === 'object' && !Array.isArray(x) ? (x[L] || x.en || x.de) : x;   // mehrsprachige Felder {de, en, fr} in der gewählten Sprache (Fallback Englisch, dann Deutsch); alte einsprachige Werte bleiben gültig
 
 function sprache() {
@@ -372,7 +372,9 @@ const HICON = {   // Symbole der Brett-Schaltflächen für die Hilfe (als SVG)
   FOK: ic('<circle cx="12" cy="12" r="8" ' + LN + '/><circle cx="12" cy="12" r="3.5" ' + LN + '/>'),
   SET: ic('<circle cx="12" cy="12" r="3" ' + LN + '/><path ' + LN + ' d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'),
   TASK: ic('<path ' + LN + ' d="M4 7l2 2 3-3M4 17l2 2 3-3M12 8h8M12 18h8"/>'),
-  SW: ic('<path ' + LN + ' d="M7 8h13M17 4l4 4-4 4M17 16H4M7 12l-4 4 4 4"/>')
+  SW: ic('<path ' + LN + ' d="M7 8h13M17 4l4 4-4 4M17 16H4M7 12l-4 4 4 4"/>'),
+  SHARE: ic('<path ' + LN + ' d="M12 15V4M8 8l4-4 4 4M7 11H6a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/>'),
+  DOTS: ic('<circle cx="12" cy="5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/>')
 };
 const hico = (k, egg) => '<b class="hi ' + k + '"' + (egg ? ' data-egg="' + egg + '" data-ea="klick"' : '') + '>' + (k === '3D' ? '3D' : HICON[k] || SYM[k] || '') + '</b>';   // [[X]] im Hilfetext wird durch das Symbol ersetzt (Feldsymbole aus SYM, Schaltflächen aus HICON)
 
@@ -406,12 +408,15 @@ const hzeilen = x => x.split('\n').map(z => '<span class="hl' + (z.startsWith('[
 const hblock = ([k, x]) => { const p = el('p', ''); p.innerHTML = hzeilen(x); return [el('h3', k), p]; };
 function hilfeTab(n) {   // Reiter der Hilfe: spiel = Spielhilfe, intro = Einleitung, fb = Feedback & Support
   document.querySelectorAll('#htabs button').forEach(b => b.classList.toggle('an', b.dataset.ht === n));
-  ['spiel', 'intro', 'fb'].forEach(k => $('#h' + k).classList.toggle('hide', k !== n));
+  ['spiel', 'intro', 'inst', 'fb'].forEach(k => $('#h' + k).classList.toggle('hide', k !== n));
 }
 $('#htabs').onclick = e => { const b = e.target.closest('button'); if (b) hilfeTab(b.dataset.ht); };
 function introZeige() {   // Reiter Einleitung: alle Schritte untereinander und ein Knopf für die Schnelleinführung
   const b = el('button', t('wkNochmal'), 'zweit'); b.type = 'button'; b.onclick = () => willkommenZeigen(true);
   $('#hintro').replaceChildren(...introL().flatMap(x => hblock([x.t, x.x])), b);
+}
+function instZeige() {   // Reiter Installation: Chrome/Safari-Anleitung für die Web-App auf dem Startbildschirm
+  $('#hinst').replaceChildren(...instL().flatMap(x => hblock([x.t, x.x])));
 }
 function willkommenZeigen(wdh) {   // Schnelleinführung als Popup in Schritten. Ohne wdh: Willkommensmeldung für neu registrierte Spieler (beim Schließen meldet der Client dem Server "gesehen"); wdh = true: aus der Hilfe aufgerufen
   const alt = $('#wov'); if (alt) alt.remove();
@@ -457,7 +462,7 @@ function hilfeZeige() {
   const ui = el('p', '', 'klein'); ui.id = 'uebinfo';
   hs.append(el('h3', t('trainT')), ui, grp(t('rGrpB'), ['punkte', 'ziel', 'speed', 'huhn']), grp(t('rGrpL'), ['sprint', 'zielzeit', 'huerden']), grp(t('rGrpW'), ['weit', 'zielweit'])); uebInfo();
   if (S && S.admin) { const g = el('div', '', 'mgr'), w = el('div', '', 'mgb'), ab = el('button', t('hanoiTestBtn'), 'mbtn'); ab.type = 'button'; ab.onclick = () => hanoiTest(3); w.append(ab); g.append(el('h4', t('hSonst')), w); hs.append(g); }   // Sonstige: nur für Admins (Hanoi-Test)
-  introZeige();
+  introZeige(); instZeige();
 }
 let HILFE_ADMIN = false, HILFE_ZUG = null;   // Stand der Hilfe: Admin-Button vorhanden?
 const el = (tag, txt, cls) => { const e = document.createElement(tag); e.textContent = txt; if (cls) e.className = cls; return e; };
@@ -1727,13 +1732,13 @@ document.addEventListener('focusout', () => setTimeout(() => window.scrollTo(0, 
 // ---- Seite exakt an den sichtbaren Bereich binden (iOS verschiebt bei Tastatur, Zoom und Safari-Leisten den sichtbaren Ausschnitt, dann rutschte die Seite unter die Leisten) ----
 function layoutKlassen(W, H) {   // Layout-Klassen aus der tatsächlich sichtbaren Fläche statt aus dem Layout-Viewport: quer = Tablet-Querformat mit Würfel-Seitenstreifen, schmal und sehrschmal = enge Kopfzeile
   const c = document.documentElement.classList;
-  c.toggle('quer', W >= 760 && W > H && H >= 480); c.toggle('schmal', W < 900); c.toggle('sehrschmal', W < 640);
+  c.toggle('quer', W >= 760 && W > H && H >= 480); c.toggle('kleinquer', W < 760 && W > H && H < 520); c.toggle('schmal', W < 900); c.toggle('sehrschmal', W < 640);
 }
 layoutKlassen(window.innerWidth, window.innerHeight);
 window.addEventListener('resize', () => { if (!window.visualViewport) layoutKlassen(window.innerWidth, window.innerHeight); });
 if (window.visualViewport) {
   const vv = window.visualViewport, st = document.body.style; let raf = 0;
-  const pass = () => { raf = 0; st.top = vv.offsetTop + 'px'; st.left = vv.offsetLeft + 'px'; st.right = 'auto'; st.bottom = 'auto'; st.width = vv.width + 'px'; st.height = vv.height + 'px';
+  const pass = () => { raf = 0; layoutKlassen(vv.width, vv.height); st.top = vv.offsetTop + 'px'; st.left = vv.offsetLeft + 'px'; st.right = 'auto'; st.bottom = 'auto'; st.width = vv.width + 'px'; st.height = vv.height + 'px';
     const rs = document.documentElement.style; rs.setProperty('--vvt', vv.offsetTop + 'px'); rs.setProperty('--vvl', vv.offsetLeft + 'px'); rs.setProperty('--vvw', vv.width + 'px'); rs.setProperty('--vvh', vv.height + 'px'); rs.setProperty('--vvr', Math.max(0, window.innerWidth - vv.offsetLeft - vv.width) + 'px'); rs.setProperty('--vvb', Math.max(0, window.innerHeight - vv.offsetTop - vv.height) + 'px'); layoutKlassen(vv.width, vv.height); };   // die Overlays (Quiz, Dialoge) folgen dem sichtbaren Bereich: bei geöffneter Tastatur werden sie darüber zentriert
   const plan = () => { if (!raf) raf = requestAnimationFrame(pass); };
   vv.addEventListener('resize', plan); vv.addEventListener('scroll', plan); window.addEventListener('orientationchange', () => setTimeout(plan, 300)); plan();

@@ -838,3 +838,16 @@ body::before{position:absolute}
 .schmal #nav button{padding:8px 7px;font-size:.95rem}
 .sehrschmal #nav{order:3;flex:1 0 100%}
 .sehrschmal h1{flex:1 1 auto}
+
+.hi.SHARE,.hi.DOTS{--c:var(--text)}
+
+
+/* Compact layout for short smartphone landscape viewports. */
+.kleinquer #spiel{padding:0 8px calc(94px + env(safe-area-inset-bottom))}
+.kleinquer #spiel #kwrap{min-height:0}
+.kleinquer #kamera{min-height:0}
+.kleinquer #leiste{left:var(--vvl,0px);right:var(--vvr,0px);bottom:var(--vvb,0px);width:auto;flex-direction:row;justify-content:flex-end;gap:8px;padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
+.kleinquer #leiste.li{left:var(--vvl,0px);right:var(--vvr,0px);flex-direction:row-reverse}
+.kleinquer #bw{width:clamp(56px,calc(64px * var(--wgr,1)),80px);height:clamp(56px,calc(64px * var(--wgr,1)),80px)}
+.kleinquer #cwrap{--cs:clamp(24px,calc(30px * var(--wgr,1)),38px)}
+.kleinquer #blabel{font-size:1rem}

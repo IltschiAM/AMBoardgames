@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#070b12">
 <meta name="apple-mobile-web-app-title" content="AM Games">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Rajdhani:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <header><h1 id="h1" data-egg="e07" data-ea="lang"></h1><nav id="nav" class="hide"><button class="an" data-tab="spiel" data-i="tabSpiel"></button><button data-tab="radseite" data-i="tabRad"></button><button data-tab="twseite" data-i="rTw"></button><button data-tab="rangseite" data-i="rangT"></button><button data-tab="chat"><span data-i="tabChat"></span><i id="cmark" class="hide"></i></button><button data-tab="hilfe" data-i="tabHilfe"></button><button data-tab="admin" id="anav" class="hide" data-i="tabAdmin"></button></nav><div id="top"><button id="menub" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menup" data-al="menuT"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div id="menup" class="hide"><label><span data-i="menuSprache"></span><select id="lang" aria-label="Language"><option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option></select></label><button id="vollb" type="button" class="hide" data-al="vollbild"></button><button id="kto" class="hide" data-i="tabEinst"></button><button id="aus" class="hide" data-i="logout"></button></div></div></header>
@@ -72,9 +72,10 @@
 <section id="rangseite" class="hide"><div id="rkopfz"><button id="rwahl" type="button"><span><small data-i="rSel" data-egg="e08" data-ea="lang"></small><b id="rwahlt"></b></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="rzseg"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i="rZeitr"></span><button type="button" data-z="g" data-i="rZeitG"></button><button type="button" data-z="t" data-i="rZeitT"></button></div></div><p class="klein" id="rsch" data-i="schnitt"></p><div id="tziel" class="hide"></div><div id="teams"></div><div id="rtabs"><button data-f="" class="an" data-i="fAlle"></button><button data-f="rot" data-i="rot"></button><button data-f="blau" data-i="blau"></button><button data-f="l" id="rtl"></button></div><div id="rlwrap"><table id="rl"><thead><tr><th>#</th><th data-i="cName"></th><th data-i="cRunden"></th><th data-i="cPunkte"></th></tr></thead><tbody id="rlb"></tbody></table></div><p id="platz"></p><div id="twinfo"></div></section>
 <section id="chat" class="hide"><div id="cverlauf"></div><div id="cedit" class="hide"><span id="ceditt"></span><button type="button" id="cabbr" class="zweit">✕</button></div><div id="cform"><textarea id="ctext" rows="2" data-p="chatPh" autocomplete="off"></textarea><button id="csend" type="button" data-i="chatSenden"></button></div><p class="klein"><span id="czaehl" data-egg="e09" data-ea="lang"></span></p><p id="cfehler" class="meld" role="alert"></p></section>
 <section id="hilfe" class="hide">
-<div id="htabs" role="tablist"><button type="button" class="an" data-ht="spiel" data-i="hTabSpiel"></button><button type="button" data-ht="intro" data-i="hTabIntro"></button><button type="button" data-ht="fb" data-i="hTabFb"></button></div>
+<div id="htabs" role="tablist"><button type="button" class="an" data-ht="spiel" data-i="hTabSpiel"></button><button type="button" data-ht="intro" data-i="hTabIntro"></button><button type="button" data-ht="inst" data-i="hTabInst"></button><button type="button" data-ht="fb" data-i="hTabFb"></button></div>
 <div id="hspiel"></div>
 <div id="hintro" class="hide"></div>
+<div id="hinst" class="hide"></div>
 <div id="hfb" class="hide">
 <h3 data-i="fbT"></h3>
 <p class="klein" data-i="fbHinw"></p>
@@ -185,10 +186,10 @@
 <button id="rckop" data-i="kopieren"></button>
 <button id="rczu" class="zweit" data-i="verstanden"></button>
 </div></div>
-<script src="sprachen/de.js?v=7"></script>
-<script src="sprachen/en.js?v=7"></script>
-<script src="sprachen/fr.js?v=7"></script>
+<script src="sprachen/de.js?v=8"></script>
+<script src="sprachen/en.js?v=8"></script>
+<script src="sprachen/fr.js?v=8"></script>
 <script src="minispiele.js?v=7"></script>
-<script src="spiel.js?v=7"></script>
+<script src="spiel.js?v=8"></script>
 </body>
 </html>
