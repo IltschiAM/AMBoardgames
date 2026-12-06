@@ -205,7 +205,7 @@ body.ovl{overflow:hidden}
 .turm{position:relative;flex:1;cursor:pointer;border-radius:10px;background:rgba(255,255,255,.03)}
 .turm.sel{outline:3px solid var(--gold)}
 .mcv{display:block;width:min(100%,520px);height:auto;margin:6px auto;border:3px solid rgba(47,212,184,.55);border-radius:12px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
-@supports (width:1dvh){.mcv{width:min(100%,520px,calc((100dvh - 150px) * .909))}}
+@supports (width:1dvh){.mcv{width:min(100%,520px,calc((var(--vvh,100dvh) - 150px) * .909))}}
 .lauf{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"c c" "l r";gap:8px;justify-items:center;margin:6px 0}
 .lauf canvas{grid-area:c}
 .lk{grid-area:l}.rk{grid-area:r}
@@ -217,8 +217,9 @@ body.ovl{overflow:hidden}
 .lseite.druck{background:rgba(47,212,184,.32)}
 .reg{position:relative;width:80%;height:12px;background:rgba(255,255,255,.18);border-radius:6px}
 .reg i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.88);border:3px solid var(--neon)}
-@media (orientation:landscape){.lauf{grid-template-columns:minmax(110px,1fr) auto minmax(110px,1fr);grid-template-areas:"l c r";align-items:stretch}.lauf .mcv{width:auto;height:calc(100dvh - 110px);max-height:480px;max-width:none}.lseite{min-height:0}}
-@media (orientation:landscape) and (max-height:520px){.overlay{padding:4px}.karte{padding:8px}#qfrage,#tbeschr{margin:4px 0}}
+/* --mueb = Platz für Titelzeile und Kartenrand; die Seitenflächen bleiben höchstens 210 px breit, der Rest geht an das Spielfeld */
+@media (orientation:landscape){.lauf{--mueb:110px;grid-template-columns:minmax(96px,210px) auto minmax(96px,210px);justify-content:center;grid-template-areas:"l c r";align-items:stretch}.lauf .mcv{width:auto;height:calc(var(--vvh,100dvh) - var(--mueb));max-height:480px;max-width:none}.lseite{min-height:0}}
+@media (orientation:landscape) and (max-height:520px){.overlay{padding:4px}.karte{padding:8px}#qfrage,#tbeschr{margin:4px 0}.lauf{--mueb:78px;margin:4px 0}#tmeld,#qmeld{min-height:0;margin:0}.mcv{width:min(100%,520px,calc((var(--vvh,100dvh) - 96px) * .909))}}
 .schloss{display:flex;gap:10px;justify-content:center;margin:8px 0}
 .rspalte{width:72px;display:flex;flex-direction:column}
 #qeingabe .rspalte button{text-align:center;padding:4px;margin:4px 0}
@@ -285,10 +286,10 @@ button.link{display:block;width:auto;background:none;color:var(--neon);border:0;
   .quer #login,.quer #einst,.quer #admin{max-width:640px;margin-left:auto;margin-right:auto}
   .quer #rangseite,.quer #hilfe,.quer #chat{max-width:920px;margin-left:auto;margin-right:auto}   /* Querformat: Chat, Hilfe und Rangliste breiter */
   .quer #stat{font-size:1rem;gap:0 20px;padding:4px 20px}
-  .quer #spiel{padding:0 calc(46px + 142px * var(--wgr,1)) 24px}
+  .quer #spiel{padding:0 188px 24px}   /* feste Breite des Würfelstreifens: die Würfelgröße (Einstellung) darf das Brett nicht verkleinern */
   .quer #kamera{flex:1 1 0}
-  .quer #leiste{left:auto;right:calc(22px + var(--vvr,0px));bottom:calc(var(--vvb,0px) + var(--vvh,100vh) * .28);width:calc(152px * var(--wgr,1));flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding:0;background:none}
-  .quer #leiste.li{left:calc(22px + var(--vvl,0px));right:auto;flex-direction:column-reverse}   /* sonst gewinnt #leiste.li (row-reverse) gegen #leiste und der Text stünde links neben dem Würfel */
+  .quer #leiste{left:auto;right:calc(var(--vvr,0px) + max(14px, ((var(--vvw,100vw) - min(var(--vvw,100vw), 1040px)) / 2 + 200px) / 2 - 76px * var(--wgr,1)));bottom:calc(var(--vvb,0px) + var(--vvh,100vh) * .28);width:calc(152px * var(--wgr,1));flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding:0;background:none}
+  .quer #leiste.li{left:calc(var(--vvl,0px) + max(14px, ((var(--vvw,100vw) - min(var(--vvw,100vw), 1040px)) / 2 + 200px) / 2 - 76px * var(--wgr,1)));right:auto;flex-direction:column-reverse}   /* sonst gewinnt #leiste.li (row-reverse) gegen #leiste und der Text stünde links neben dem Würfel */
   .quer #bw{width:calc(142px * var(--wgr,1));height:calc(142px * var(--wgr,1))}
   .quer #cwrap{--cs:calc(58px * var(--wgr,1))}
   .quer #blabel{text-align:center}
@@ -842,12 +843,25 @@ body::before{position:absolute}
 .hi.SHARE,.hi.DOTS{--c:var(--text)}
 
 
-/* Compact layout for short smartphone landscape viewports. */
-.kleinquer #spiel{padding:0 8px calc(94px + env(safe-area-inset-bottom))}
-.kleinquer #spiel #kwrap{min-height:0}
-.kleinquer #kamera{min-height:0}
-.kleinquer #leiste{left:var(--vvl,0px);right:var(--vvr,0px);bottom:var(--vvb,0px);width:auto;flex-direction:row;justify-content:flex-end;gap:8px;padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
-.kleinquer #leiste.li{left:var(--vvl,0px);right:var(--vvr,0px);flex-direction:row-reverse}
-.kleinquer #bw{width:clamp(56px,calc(64px * var(--wgr,1)),80px);height:clamp(56px,calc(64px * var(--wgr,1)),80px)}
-.kleinquer #cwrap{--cs:clamp(24px,calc(30px * var(--wgr,1)),38px)}
-.kleinquer #blabel{font-size:1rem}
+/* Kompaktes Querformat (Klasse kleinquer, gesetzt in spiel.js: Querformat, aber zu wenig Höhe für das Tablet-Layout .quer, z. B. Smartphone quer mit oder ohne Vollbild).
+   Aufbau wie bei .quer: Das Würfel-Widget steht in einem Seitenstreifen, das Brett ist links und rechts eingerückt und überlappt es nie. Die Größe des Widgets kommt aus --wgr (spiel.js multipliziert dort KOMPAKT_WGR ein), Würfel, Würfelzahl und Doppel-Chance-Marker skalieren daher gemeinsam. */
+.kleinquer{--kd:calc(110px * var(--wgr,1))}
+.kleinquer main{max-width:min(100%,920px);padding-top:4px;padding-bottom:4px}
+.kleinquer #login,.kleinquer #einst,.kleinquer #admin{max-width:640px;margin-left:auto;margin-right:auto}
+.kleinquer header{padding-top:4px}
+.kleinquer h1{font-size:1.2rem;padding-bottom:3px}
+.kleinquer #top{padding-bottom:3px}
+.kleinquer #nav button{padding:5px 8px}
+.kleinquer #stat{margin:0 0 4px;padding:1px 14px;font-size:.85rem}
+.kleinquer #fb{display:none}   /* Positionsband entfällt, wenn die Höhe knapp ist */
+.kleinquer #spiel{padding:0 112px}   /* fester Würfelstreifen, unabhängig von der Würfelgröße-Einstellung: das Brett bleibt immer gleich groß */
+.kleinquer #spiel #kwrap,.kleinquer #kamera{min-height:0}
+/* Würfel neben dem Brett: horizontal mittig in der Lücke zwischen Brettkante und Fensterrand (die Brettkante folgt aus Inhaltsbreite max. 920 px, main-Rand 12 px und Würfelstreifen 112 px; wachsen diese, hier mitändern), vertikal auf Höhe des Bretts statt unten in der Ecke; max() hält ihn vom Fensterrand weg */
+.kleinquer #leiste{left:auto;right:calc(var(--vvr,0px) + max(16px, ((var(--vvw,100vw) - min(var(--vvw,100vw), 920px)) / 2 + 124px) / 2 - var(--kd) / 2));bottom:calc(var(--vvb,0px) + max(8px, var(--vvh,100vh) * .3 - var(--kd) / 2));width:auto;flex-direction:row;justify-content:flex-end;padding:0;background:none}
+.kleinquer #leiste.li{left:calc(var(--vvl,0px) + max(16px, ((var(--vvw,100vw) - min(var(--vvw,100vw), 920px)) / 2 + 124px) / 2 - var(--kd) / 2));right:auto;flex-direction:row-reverse}
+.kleinquer #kpanel{max-height:calc(100% - 56px);overflow:auto}
+.kleinquer #legende,.kleinquer #hpanel,.kleinquer #tpanel{top:50px;max-height:calc(100% - 58px);overflow:auto}
+.kleinquer #legende{grid-template-columns:repeat(3,1fr);gap:4px 10px;padding:8px 12px;font-size:.88rem}
+
+/* Beschriftung "Würfeln" neben dem Würfel ausgeblendet (der Text bleibt in den Sprachdateien und im DOM; zum Wiederanzeigen diese Zeile entfernen) */
+#blabel{display:none}

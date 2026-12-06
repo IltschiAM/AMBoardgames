@@ -259,7 +259,8 @@ function panelSync() {   // Regler und Werte im ⚙-Menü nachführen; Kippung/P
   if (sb) { sb.classList.toggle('hide', !saisonAktiv()); sb.textContent = t('aSaisonT') + ': ' + t(AP.saison ? 'evAn' : 'evAus'); }
 }
 let APN = null;   // Spieler (Anmeldename klein), dessen Einstellungen gerade gelten
-function leisteSeite() { const l = $('#leiste'); l.classList.toggle('li', AP.seite === 'l'); l.style.setProperty('--wgr', AP.wgr / 100); }   // Würfel-Leiste: Seite und Größe
+const KOMPAKT_WGR = 0.6;   // Würfel-Widget im kompakten Querformat (Klasse kleinquer, z. B. Smartphone quer): Verkleinerungsfaktor; er wirkt über --wgr auf Würfel, Würfelzahl und Doppel-Chance-Marker gleichzeitig, die Marker bleiben also immer richtig am Würfel
+function leisteSeite() { const l = $('#leiste'), k = document.documentElement.classList.contains('kleinquer') ? KOMPAKT_WGR : 1; l.classList.toggle('li', AP.seite === 'l'); l.style.removeProperty('--wgr'); document.documentElement.style.setProperty('--wgr', AP.wgr / 100 * k); }   // --wgr steht auf html, damit auch #spiel (Randabstand neben dem Würfel) es lesen kann   // Würfel-Leiste: Seite und Größe
 function apSpeichern() {
   try { localStorage.setItem(APN ? 'ap:' + APN : 'ap', JSON.stringify({tilt: AP.tilt, persp: AP.persp, zoom: AP.zoom, wgr: AP.wgr, seite: AP.seite, saison: AP.saison, ans: ANS})); } catch (e) {}
 }
@@ -1172,9 +1173,9 @@ function belZeigen(l) {   // Belohnung aus Ereignissen einblenden
   belohnung(sum.p, sum.w, sum.s, sum.d);
   LOG = []; showLog(); $('#log').textContent = l.map(x => lv(x.titel)).join(' · ');
 }
-let eiT = 0, eiX = 0, eiY = 0;
+let eiT = 0, eiX = 0, eiY = 0, EI_LANG_GEFEUERT = false;   // EI_LANG_GEFEUERT: ein langes Drücken wurde gemeldet; der Klick beim Loslassen (z. B. auf den Würfel) wird dann ignoriert
 document.addEventListener('click', e => { const x = e.target.closest('[data-egg][data-ea="klick"]'); if (x) eiMelden(x.dataset.egg, true); });
-document.addEventListener('pointerdown', e => { clearTimeout(eiT); const x = e.target.closest('[data-egg][data-ea="lang"]'); if (x) { eiX = e.clientX; eiY = e.clientY; eiT = setTimeout(() => eiMelden(x.dataset.egg, true), EI_LANG_MS); } });
+document.addEventListener('pointerdown', e => { clearTimeout(eiT); EI_LANG_GEFEUERT = false; const x = e.target.closest('[data-egg][data-ea="lang"]'); if (x) { eiX = e.clientX; eiY = e.clientY; eiT = setTimeout(() => { EI_LANG_GEFEUERT = true; eiMelden(x.dataset.egg, true); }, EI_LANG_MS); } });
 document.addEventListener('pointermove', e => { if (eiT && Math.hypot(e.clientX - eiX, e.clientY - eiY) > 12) { clearTimeout(eiT); eiT = 0; } });
 ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { clearTimeout(eiT); eiT = 0; }));
 function tpanelZeichnen() {   // Liste der Tagesaufgaben
@@ -1406,7 +1407,9 @@ function doppelResume() {   // offene Doppel-Chance-Auswahl (z. B. nach Neuladen
     zugFertig(j);
   }, '#log').finally(() => { DW_BUSY = false; });
 }
+$('#bw').addEventListener('contextmenu', e => e.preventDefault());   // langes Drücken (Easter Egg e06) soll kein Kontextmenü öffnen
 $('#bw').onclick = () => los(async () => {
+  if (EI_LANG_GEFEUERT) { EI_LANG_GEFEUERT = false; return; }   // war ein langes Drücken (Easter Egg): nicht würfeln
   if (S.eventVorbei) { wackeln(); throw new Error('E_EVENTENDE'); }
   if (nochNicht()) { wackeln(); throw new Error('E_EVENTNOCH'); }
   if (S.doppelwahl) { doppelResume(); return; }
@@ -1731,8 +1734,9 @@ document.addEventListener('focusout', () => setTimeout(() => window.scrollTo(0, 
 
 // ---- Seite exakt an den sichtbaren Bereich binden (iOS verschiebt bei Tastatur, Zoom und Safari-Leisten den sichtbaren Ausschnitt, dann rutschte die Seite unter die Leisten) ----
 function layoutKlassen(W, H) {   // Layout-Klassen aus der tatsächlich sichtbaren Fläche statt aus dem Layout-Viewport: quer = Tablet-Querformat mit Würfel-Seitenstreifen, schmal und sehrschmal = enge Kopfzeile
-  const c = document.documentElement.classList;
-  c.toggle('quer', W >= 760 && W > H && H >= 480); c.toggle('kleinquer', W < 760 && W > H && H < 520); c.toggle('schmal', W < 900); c.toggle('sehrschmal', W < 640);
+  const c = document.documentElement.classList, kq = c.contains('kleinquer');
+  c.toggle('quer', W >= 760 && W > H && H >= 480); c.toggle('kleinquer', W > H && (W < 760 ? H < 520 : H < 480)); c.toggle('schmal', W < 900); c.toggle('sehrschmal', W < 640);   // kleinquer = Querformat mit zu wenig Höhe für quer (Smartphone quer, mit oder ohne Vollbild); quer und kleinquer schließen sich aus
+  if (c.contains('kleinquer') !== kq) leisteSeite();   // Würfelgröße an den Modus anpassen
 }
 layoutKlassen(window.innerWidth, window.innerHeight);
 window.addEventListener('resize', () => { if (!window.visualViewport) layoutKlassen(window.innerWidth, window.innerHeight); });
