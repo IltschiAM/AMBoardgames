@@ -986,7 +986,7 @@ function jubelMenue(name, tr) {   // kleines Menü mit Herz-Symbol, gleiche Opti
   const r = tr.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
   menu.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + 16)) + 'px';
   menu.style.top = Math.max(8, r.bottom + 6 + h > innerHeight - 8 ? r.top - h - 6 : r.bottom + 6) + 'px';
-  setTimeout(() => document.addEventListener('pointerdown', function zu(e) { if (!menu.contains(e.target)) { chatMenueZu(); document.removeEventListener('pointerdown', zu); } }), 0);
+  setTimeout(() => document.addEventListener('pointerdown', function zu(e) { if (menu.isConnected && menu.contains(e.target)) return; document.removeEventListener('pointerdown', zu); if (menu.isConnected) chatMenueZu(); }), 0);   // ein Lauscher eines schon ersetzten Menüs meldet sich nur ab: Android löst beim langen Drücken evtl. zweimal aus (Zeitschalter und contextmenu)
 }
 function jubelSenden(name) {
   return los(async () => {
@@ -1430,7 +1430,7 @@ function chatMenue(m, b) {   // kleines Menü: Kopieren für alle, Bearbeiten nu
   const r = b.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
   menu.style.left = Math.max(8, Math.min(innerWidth - w - 8, m.ich ? r.right - w : r.left)) + 'px';
   menu.style.top = Math.max(8, r.bottom + 6 + h > innerHeight - 8 ? r.top - h - 6 : r.bottom + 6) + 'px';
-  setTimeout(() => document.addEventListener('pointerdown', function zu(e) { if (!menu.contains(e.target)) { chatMenueZu(); document.removeEventListener('pointerdown', zu); } }), 0);
+  setTimeout(() => document.addEventListener('pointerdown', function zu(e) { if (menu.isConnected && menu.contains(e.target)) return; document.removeEventListener('pointerdown', zu); if (menu.isConnected) chatMenueZu(); }), 0);   // ein Lauscher eines schon ersetzten Menüs meldet sich nur ab: Android löst beim langen Drücken evtl. zweimal aus (Zeitschalter und contextmenu)
 }
 function chatEditEnde(behalten) { CH.edit = 0; CH.reply = null; $('#cedit').classList.add('hide'); $('#csend').textContent = t('chatSenden'); if (!behalten) $('#ctext').value = ''; chatZaehler(); }   // behalten: Text im Eingabefeld lassen (Antwort abbrechen)
 async function chatLaden(extra) {   // Nachrichten holen (und als gelesen markieren) oder eine Aktion ausführen: chatsenden, chatbearbeiten, chatloeschen; die Antwort enthält immer die komplette Liste
