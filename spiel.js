@@ -1,5 +1,5 @@
 // Hier die Adresse deiner Apps-Script-Web-App eintragen (endet auf /exec)
-const API = 'https://script.google.com/macros/s/AKfycbziMQtQWJ2xkkVQN0IXGD82nc_Pfo15b8PEGyKX7Ilc6IXDHeRtr82rCE6AjmVqc24Y/exec';
+const API = 'https://script.google.com/macros/s/AKfycbzMfeCcZoaIbST3g95gmDwACOXQ6yfNDPS5f65h9lQjSmxaDRODN9AWlteYo-MNQfp4/exec';
 
 // Texte der Oberfläche, Hilfe und Einleitung stehen in den Sprachdateien sprachen/de.js, en.js, fr.js (globale Objekte TX, HILFE, INTRO je Sprache); Fallback: Englisch, dann Deutsch
 
@@ -794,6 +794,7 @@ function quizZeige() {
   QT0 = RESP - A.vergangen * 1000;
   $('#qkopf b').textContent = A.art === 'mini' ? (A.typ === 'bogen' ? t('B') + ': ' : '') + t('vn_' + A.variante) : t('quizT');   // Titel zeigt die gespielte Variante, wie unter Hilfe (Bogenschießen mit Stationsname davor)
   $('#qbalken').classList.toggle('hide', A.art === 'mini');
+  $('#qzu').classList.toggle('hide', A.art === 'mini');   // Abbrechen gibt es nur beim Quiz
   if (A.art === 'mini') { $('#qinfo').textContent = ''; return miniUI(A); }
   const hinweis = A.frage ? lv(A.frage) : '';
   const hint = h => h.k === 'sum' ? t('hSum', h.v) : h.k === 'par' ? t('hPar', t('ord' + h.i), t(h.v)) : h.k === 'cmp' ? t('hCmp', t('ord' + h.i), t('ord' + h.j))
@@ -847,6 +848,20 @@ function antworten(x) {
     }
   }, '#qmeld').finally(() => { QB = false; sperre(false); document.querySelectorAll('#qeingabe .laden').forEach(e => e.classList.remove('laden', 'sel')); });
 }
+$('#qzu').onclick = async () => {   // Quizaufgabe abbrechen: Sicherheitsabfrage, 0 Punkte
+  if (QB || !(await bestaetigen(t('qAbFrage'), t('aBeendenKurz'), true)) || QB || !S || !S.aufgabe) return;
+  QB = true; $('#qzu').disabled = true;
+  los(async () => {
+    try {
+      const j = await api({aktion: 'quizab', name: S.name, token: S.token});
+      S = j.spieler; R = j.rang; zeige();
+      LOG = []; showLog(); $('#log').textContent = t('qAbbruch');
+    } catch (e) {
+      if (e.message !== 'E_KEINEAUFGABE') throw e;
+      await sync(); $('#log').textContent = t('qSync');
+    }
+  }, '#qmeld').finally(() => { QB = false; $('#qzu').disabled = false; });
+};
 const VARS = ['punkte', 'ziel', 'speed', 'huhn', 'sprint', 'zielzeit', 'huerden', 'weit', 'zielweit'];
 const REKORD = {punkte: 1, speed: 1, huhn: 1, sprint: -1, huerden: -1, weit: 1};   // Bestleistungs-Ranglisten (wie REKORD in Code.gs): 1 = höher ist besser, -1 = niedriger ist besser
 const rekV = () => ART.startsWith('pr_') ? ART.slice(3) : '';
