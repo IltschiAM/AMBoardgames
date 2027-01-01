@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e1c36"/>
+      <stop offset="100%" stop-color="#070e1d"/>
+    </linearGradient>
+    <linearGradient id="goldDice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe64d"/>
+      <stop offset="100%" stop-color="#ff9900"/>
+    </linearGradient>
+    <linearGradient id="pawnBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38e8ff"/>
+      <stop offset="100%" stop-color="#0088ff"/>
+    </linearGradient>
+    <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowPink" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Vollflächiger Hintergrund (ideal für iPadOS Home-Screen Clipping) -->
+  <rect width="512" height="512" fill="url(#bgMain)"/>
+
+  <!-- 4-Segment Trennlinien -->
+  <line x1="256" y1="24" x2="256" y2="488" stroke="#243b63" stroke-width="2.5"/>
+  <line x1="24" y1="256" x2="488" y2="256" stroke="#243b63" stroke-width="2.5"/>
+
+  <!-- Segment 1 (Oben links): *AM* -->
+  <g filter="url(#glowCyan)">
+    <polygon points="36,120 40,129 50,130 42,137 44,146 36,141 28,146 30,137 22,130 32,129" fill="#ffd23f"/>
+    <polygon points="224,120 228,129 238,130 230,137 232,146 224,141 216,146 218,137 210,130 220,129" fill="#ffd23f"/>
+    <!-- A (Cyan) -->
+    <path d="M 56 168 L 84 96 L 104 96 L 122 168 L 105 168 L 101 152 L 78 152 L 73 168 Z M 83 138 L 98 138 L 92 112 Z" fill="#19f5d0"/>
+    <!-- M (Magenta) -->
+    <path d="M 128 168 L 138 96 L 157 96 L 164 136 L 180 96 L 198 96 L 192 168 L 176 168 L 179 123 L 164 157 L 153 157 L 147 123 L 143 168 Z" fill="#ff2bd6"/>
+  </g>
+
+  <!-- Segment 2 (Oben rechts): Goldener 3D-Würfel mit 1, 2, 3 Augen -->
+  <g transform="translate(310, 48)" filter="url(#glowGold)">
+    <polygon points="75,8 142,44 75,80 8,44" fill="url(#goldDice)" stroke="#ffae00" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="75" cy="44" rx="12" ry="7" fill="#182232"/>
+    <polygon points="8,44 75,80 75,156 8,120" fill="#111d33" stroke="url(#goldDice)" stroke-width="6" stroke-linejoin="round"/>
+    <ellipse cx="28" cy="76" rx="7" ry="10" transform="rotate(-22 28 76)" fill="#ffd23f"/>
+    <ellipse cx="55" cy="122" rx="7" ry="10" transform="rotate(-22 55 122)" fill="#ffd23f"/>
+    <polygon points="75,80 142,44 142,120 75,156" fill="#111d33" stroke="url(#goldDice)" stroke-width="6" stroke-linejoin="round"/>
+    <ellipse cx="94" cy="122" rx="7" ry="10" transform="rotate(22 94 122)" fill="#ffd23f"/>
+    <ellipse cx="109" cy="100" rx="7" ry="10" transform="rotate(22 109 100)" fill="#ffd23f"/>
+    <ellipse cx="124" cy="78" rx="7" ry="10" transform="rotate(22 124 78)" fill="#ffd23f"/>
+  </g>
+
+  <!-- Segment 3 (Unten links): Läufer SVG + "+25" -->
+  <g transform="translate(76, 278) scale(1.25)" filter="url(#glowCyan)">
+    <g fill="none" stroke="#19f5d0" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+      <circle cx="58" cy="24" r="6.5" fill="#19f5d0" stroke="none"/>
+      <path d="M54 30L46 50"/>
+      <path d="M46 50L32 60L22 65"/>
+      <path d="M46 50L60 56L66 74"/>
+      <path stroke-width="6" d="M52 34L38 42L30 38"/>
+      <path stroke-width="6" d="M52 34L66 38L74 30"/>
+      <path stroke-width="5" opacity=".6" d="M8 40H18M12 49H22"/>
+    </g>
+  </g>
+  <!-- "+25" als saubere Vektoren -->
+  <g transform="translate(82, 422)" fill="#ff2bd6" filter="url(#glowPink)">
+    <!-- + -->
+    <path d="M 10 8 H 18 V 18 H 28 V 26 H 18 V 36 H 10 V 26 H 0 V 18 H 10 Z"/>
+    <!-- 2 -->
+    <path d="M 36 12 C 36 4, 42 0, 51 0 C 60 0, 66 5, 66 13 C 66 20, 61 24, 52 29 L 47 32 H 66 V 40 H 35 V 33 L 48 24 C 54 20, 57 17, 57 13 C 57 10, 54 8, 51 8 C 47 8, 45 10, 45 14 Z"/>
+    <!-- 5 -->
+    <path d="M 75 1 H 102 V 9 H 83 L 82 16 C 84 14, 87 13, 91 13 C 99 13, 104 19, 104 27 C 104 35, 98 41, 88 41 C 79 41, 74 36, 73 29 H 82 C 83 32, 85 33, 88 33 C 92 33, 95 31, 95 27 C 95 23, 92 20, 88 20 C 85 20, 83 21, 82 23 L 74 22 Z"/>
+  </g>
+
+  <!-- Segment 4 (Unten rechts): Fragezeichen "?" als Vektor -->
+  <g transform="translate(346, 316)" fill="#ffd23f" filter="url(#glowGold)">
+    <path d="M 8 34 C 8 12, 24 0, 46 0 C 68 0, 82 12, 82 31 C 82 44, 75 52, 62 60 C 54 65, 51 69, 51 78 H 32 C 32 64, 37 56, 48 49 C 57 43, 61 38, 61 31 C 61 22, 55 16, 45 16 C 35 16, 29 22, 29 34 Z"/>
+    <circle cx="41.5" cy="102" r="12.5"/>
+  </g>
+
+  <!-- Zentrum: Blaue Spielfigur (Pöppel) ohne Arm -->
+  <g transform="translate(256, 256)" filter="url(#glowCyan)">
+    <ellipse cx="0" cy="76" rx="48" ry="18" fill="#0066cc" stroke="#070e1d" stroke-width="4"/>
+    <ellipse cx="0" cy="68" rx="44" ry="15" fill="url(#pawnBlue)" stroke="#070e1d" stroke-width="4"/>
+    <path d="M -34 64 C -30 22, -16 -6, -12 -24 L 12 -24 C 16 -6, 30 22, 34 64 C 18 72, -18 72, -34 64 Z" fill="url(#pawnBlue)" stroke="#070e1d" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-24" rx="18" ry="7" fill="#38e8ff" stroke="#070e1d" stroke-width="3.5"/>
+    <circle cx="0" cy="-52" r="24" fill="url(#pawnBlue)" stroke="#070e1d" stroke-width="4"/>
+    <path d="M -12 -60 A 14 14 0 0 1 6 -67" fill="none" stroke="#b8f8ff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
